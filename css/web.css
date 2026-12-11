@@ -1,0 +1,39 @@
+/* World Forge — ajustes de la versión web (iPad). Solo se carga en la PWA. */
+html.web { -webkit-text-size-adjust: 100%; }
+html.web body { -webkit-touch-callout: none; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+html.web input, html.web textarea, html.web [contenteditable] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+/* Barra de estado de iPadOS en modo app (pantalla de inicio) */
+html.web #app { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; height: 100vh; height: 100dvh; }
+
+/* Táctil: no hay "pasar el ratón", así que las acciones que aparecían al pasar por encima quedan visibles */
+@media (hover: none) {
+  .deco-x, .sticky-head, .edit-g, .sblock-head .tools, .mood-item.selected .resize, .img-trash, .tpl-act, .rt-acts,
+  .pb-lock, .pb-handle, .pb-plot-edit, .pb-del, .member-card .icon-btn, .fc-acts, .fam-add, .lx-del, .lx-sense-acts,
+  .at-hist-acts, .ph-acts, .tt-acts, .fr-del, .chip .x, .graph-tab .tab-x { opacity: .85 !important; }
+  .book-hero .photo .ov, .profile-side .avatar-sq .ov, .cover-preview.rect .ov { opacity: 0 !important; }
+  .tp-clock, .icon-btn, .btn { min-height: 34px; }
+}
+
+/* Nube en iPad: la copia se guarda y se trae con la app Archivos */
+.cloud-btn.static { cursor: default; box-shadow: var(--shadow); }
+.cloud-btn.static:hover { box-shadow: var(--shadow); }
+.cloud-actions.web { padding: 18px 0 4px; gap: 14px; }
+.cloud-get { background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); font-family: var(--font-ui); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 15px 26px; gap: 10px; border-radius: 6px; }
+.cloud-get svg { width: 17px; height: 17px; }
+.cloud-how { font-family: var(--font-ui); font-size: 13.5px; color: var(--ink-soft); line-height: 1.7; margin: 14px 0 0; padding-left: 20px; }
+.cloud-card > .cloud-st { margin-top: 10px; }
+
+/* Selectores: una sola flecha (la de la app), sin el estilo nativo de Safari */
+html.web select { -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23998f86' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 34px !important; }
+
+/* Lienzos (moodboard, conexiones, tramas, línea de tiempo, dibujo, espectro de color): el dedo mueve y dibuja, no desplaza la página */
+html.web .mb-stage, html.web .conn-stage, html.web .pb-stage, html.web .ch-stage, html.web .mb-draw-layer,
+html.web .cp-spectrum, html.web .cp-spec-wrap, html.web .cpick-pop .cp-head, html.web .mention-graph { touch-action: none; }
+/* Elementos que se arrastran: sin selección de texto ni menú de iOS al mantener pulsado */
+html.web [draggable="true"], html.web .sticky-head, html.web .mood-item, html.web .pb-node, html.web .attr .ah .grip, html.web [data-sort] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.web .attr .ah .grip { padding: 6px; margin: -6px; touch-action: none; }
+
+/* iPad: «vh» cuenta zonas que Safari tapa; se usa la altura visible real (dvh) en las ventanas a pantalla completa */
+html.web .modal { max-height: calc(100dvh - 40px); }
+html.web .modal.fam-modal, html.web .modal.at-fiche { height: 100dvh; max-height: 100dvh !important; box-sizing: border-box; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+html.web .modal.fam-modal .modal-foot { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
